@@ -16,7 +16,7 @@
 
 body{
       font-family: "Open Sans", sans-serif;
-      
+      background-color: var(--bg-color);
 
 }
 
@@ -44,10 +44,24 @@ a {
     color: var(--light-brown);
 }
 
+.heading{
+    text-align:center;
+}
+
+.heading span{
+    font-size:18px
+}
+
+.heading h2{
+    font-size:40px;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
 /* Header Start*/
 
 #header{
-    position: flex;
+    position:relative;
     background-color: #ffff;
     width: 100%;
     border-bottom:1px solid #ccc;
@@ -106,66 +120,288 @@ a {
 }
 
 #home .home-content .content-text h1{
-    font-size:80px;
+    font-size:60px;
     margin: 20px 0;
-    line-height: 1.3;
+    line-height: 1.2;
 }
-
-#home .home-content .content-text p{
-    font-size : 18px;
+#home .home-content .content-text h1 p{
+    font-size:18px;
     line-height: 1.5;
 }
-
 #home .home-content .content-text .btn{
-    display: inline-block;
-    margin-top: 2rem;
+    display:inline-block;
+    margin-top:2rem;
     background-color: var(--light-brown);
-    color: #fff;
-    padding: 15px 25px;
-    border-radius:  30px;
+    color:#fff;
+    padding:15px 25px;
+    border-radius: 30px;
     transition: all 0.3s ease;
-   }
-#home .home-content .content-text .btn:hover{
-    background-color: var(--dark-gray);
-}
 
+}
 #home .home-content .content-text .btn i{
-    margin-left : 10px;
+    margin-left: 5px;
+    
 }
 
-#home .home-content img{
-    display: block;
-    width: 100%;
+#home .home-content .content-text .btn:hover{
+ background-color: var(--dark-gray);
 }
+
 /*home end*/
 
 /*about start*/
 #about{
-    padding: 6rem 0;
-
+    padding: 6rem 0;  
 }
-
 #about .row{
-    display: grid;
+    display:grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
     align-items: center;
 }
 
 #about .row .about-content h2{
-    text-transform: uppercase;
-    font-size: 28px;
-    margin:10px;
+  text-transform: uppercase;
+  font-size: 28px;
+  margin-bottom: 10px;
 }
 #about .row .about-content .item{
-    margin:2rem 0;
+    margin: 2rem 0;
 }
-
 #about .row .about-content .item h3{
-    margin-bottom: 5px;
+    margin: 5px;
 }
-
 /*about end*/
+/*menu start*/
+#menu{
+    background-color: var(--bg-secondary);
+    padding: 6rem 0;
+}
+#menu .heading{
+    margin-bottom: 3rem;
+}
+#menu .row{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+}
+#menu .col{
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+#menu .item{
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 1rem;
+}
+#menu .item img,
+#menu .item .thumb{
+    flex-shrink: 0;
+    width: 110px;
+    height: 110px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+#menu .item .thumb{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--bg-color);
+    color: var(--light-brown);
+    font-size: 36px;
+}
+#menu .item .details h3{
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 4px;
+}
+#menu .item .details p{
+    color: #666;
+    font-size: 15px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+#menu .item .details span{
+    font-family: "Oswald", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+}
+/*menu end*/
 
+/*booking start*/
+#booking{
+    padding: 6rem 0;
+}
+#booking .heading{
+    margin-bottom: 3rem;
+}
+#booking .row{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    align-items: start;
+}
+#booking .booking-info h3{
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+#booking .booking-info p{
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+#booking .hours li{
+    margin: 10px 0;
+    font-weight: 500;
+}
+#booking .hours i{
+    color: var(--light-brown);
+    width: 22px;
+    margin-right: 6px;
+}
+#booking .booking-card{
+    background-color: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 2rem;
+}
+#booking form{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+}
+#booking form[hidden],
+#booking .booking-success[hidden],
+#booking .form-error[hidden]{
+    display: none;
+}
+#booking .field.full,
+#booking .form-error,
+#booking form .btn{
+    grid-column: 1 / -1;
+}
+#booking .field label{
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 6px;
+    color: var(--dark-gray);
+}
+#booking .field input,
+#booking .field textarea{
+    width: 100%;
+    font: inherit;
+    padding: 12px 14px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    color: var(--dark-gray);
+}
+#booking .field textarea{
+    resize: vertical;
+}
+#booking .field input:focus,
+#booking .field textarea:focus{
+    outline: 2px solid var(--light-brown);
+    outline-offset: 1px;
+    border-color: var(--light-brown);
+}
+#booking .form-error{
+    color: #b3261e;
+    font-size: 15px;
+}
+#booking form .btn,
+#booking .booking-success .btn{
+    display: inline-block;
+    background-color: var(--light-brown);
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    padding: 15px 25px;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+#booking form .btn:hover,
+#booking .booking-success .btn:hover{
+    background-color: var(--dark-gray);
+}
+#booking .booking-success{
+    text-align: center;
+    padding: 1rem 0;
+}
+#booking .booking-success i.fa-circle-check{
+    font-size: 48px;
+    color: var(--light-brown);
+    margin-bottom: 12px;
+}
+#booking .booking-success h3{
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+#booking .booking-success p{
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+/*booking end*/
 
-
+/*responsive*/
+@media (max-width: 900px){
+    .container{
+        padding: 0 1.25rem;
+    }
+    #header .navbar{
+        flex-direction: column;
+        height: auto;
+        padding: 1rem;
+        gap: 0.75rem;
+    }
+    #header .navbar .logo{
+        width: 200px;
+    }
+    #header .navbar ul{
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    #header .navbar ul li a{
+        margin: 0 10px;
+        font-size: 16px;
+    }
+    #home .home-content,
+    #about .row,
+    #menu .row,
+    #booking .row{
+        grid-template-columns: 1fr;
+    }
+    #home .home-content{
+        min-height: auto;
+        padding: 3rem 0;
+    }
+    #home .home-content .content-text h1{
+        font-size: 40px;
+    }
+    #home .home-content img,
+    #about .row img{
+        max-width: 100%;
+    }
+}
+@media (max-width: 520px){
+    #menu .item{
+        flex-direction: column;
+        text-align: center;
+    }
+    #booking form{
+        grid-template-columns: 1fr;
+    }
+    #booking .booking-card{
+        padding: 1.25rem;
+    }
+}
+/*responsive end*/
